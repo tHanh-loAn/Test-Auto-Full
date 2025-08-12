@@ -10,6 +10,8 @@ import pages.web.HomePage;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
+import static pages.web.HomePage.getCurrentLATime;
+
 public class OpenWeatherSteps {
     private final HomePage homePage = new HomePage();
 
@@ -34,7 +36,7 @@ public class OpenWeatherSteps {
     @And("Verify the current date is displayed correctly")
     public void verifyCurrentDate() {
         String actualDate = homePage.getDisplayedDate();
-        String today = LocalDate.now().format(DateTimeFormatter.ofPattern("EEEE, MMM d"));
+        String today = getCurrentLATime();
         Assert.assertTrue("Expected date to contain: " + today + ", but got: " + actualDate,
                 actualDate.contains(today));
 
